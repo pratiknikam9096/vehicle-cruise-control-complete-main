@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Premium Vehicle Cruise Control Dashboard</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+<div class="dashboard">
+
+  <!-- LEFT PANEL -->
+  <div class="side-panel left">
+
+    <!-- MUSIC BOX -->
+    <div class="music-box glass">
+      <img src="img/album.png" class="album">
+      <p class="song-title">Road Vibes</p>
+      <p class="song-artist">DJ Cruiser</p>
+    </div>
+
+    <!-- INDICATORS -->
+    <div class="indicator-row">
+      <div id="engineLight" class="indicator red-glow"></div>
+      <span>Engine</span>
+    </div>
+
+    <div class="indicator-row">
+      <div id="brakeLight" class="indicator green-glow"></div>
+      <span>Brake</span>
+    </div>
+
+    <!-- FUEL GAUGE -->
+    <div class="fuel-gauge glass">
+      <p>Fuel</p>
+      <div class="fuel-bar">
+        <div id="fuelLevel" class="fuel-fill"></div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- CENTER CLUSTER -->
+  <div class="cluster">
+
+    <!-- SPEEDOMETER -->
+    <div class="dial speedometer">
+      <img src="img/speed-dial.png" class="dial-bg">
+      <div id="speedNeedle" class="needle"></div>
+
+      <div class="value-box glass">
+        <span id="speedValue">0</span>
+        <span class="unit">km/h</span>
+      </div>
+    </div>
+
+    <!-- GEAR DISPLAY -->
+    <div class="gear-box glass">
+      <span id="gearValue">P</span>
+    </div>
+
+    <!-- RPM -->
+    <div class="dial tachometer">
+      <img src="img/rpm-dial.png" class="dial-bg">
+      <div id="rpmNeedle" class="needle"></div>
+
+      <div class="value-box glass">
+        <span id="rpmValue">0</span>
+        <span class="unit">RPM</span>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- RIGHT PANEL -->
+  <div class="side-panel right">
+
+    <!-- LANE ASSIST VISUAL -->
+    <div class="lane-assist glass">
+      <div class="lane"></div>
+      <div id="carIcon" class="car"></div>
+      <div id="obstacle" class="obstacle"></div>
+    </div>
+
+    <!-- INFO -->
+    <div class="ambient-info glass">
+      <span id="temp">23°C</span> •
+      <span id="time"></span> •
+      <span id="cruiseStatus">CRUISE OFF</span>
+    </div>
+
+  </div>
+
+</div>
+
+
+<!-- TARGET SPEED + TELEMETRY -->
+<div class="center-info">
+
+  <!-- TARGET SPEED BOX -->
+  <div class="target-box glass neon">
+    <span>Target:</span>
+    <span id="targetValue" class="glow-text">0</span>
+    <span class="unit">km/h</span>
+  </div>
+
+  <!-- TELEMETRY: THROTTLE AND RPM FROM BACKEND -->
+  <div class="telemetry glass">
+    <p>Throttle: <span id="throttleValue">0</span>%</p>
+    <p>RPM: <span id="rpmInfo">0</span></p>
+  </div>
+
+</div>
+
+
+<!-- CONTROLS -->
+<div class="controls">
+  <input id="speedInput" type="number" placeholder="Set Speed (km/h)">
+  <button onclick="setSpeed()">Set</button>
+  <button onclick="increase()">+</button>
+  <button onclick="decrease()">-</button>
+  <button onclick="brake()" class="danger">Brake</button>
+  <button onclick="toggleACC()" class="acc-btn">ACC</button>
+</div>
+
+<script src="js/app.js"></script>
+</body>
+</html>
